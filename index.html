@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubik's CFOP Trainer</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #1e1e1e; color: #ffffff; text-align: center; padding: 20px; margin: 0; }
+        #quiz-container { max-width: 800px; margin: 0 auto; background: #2d2d2d; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        img.cube-image { width: 150px; height: 150px; background-color: #444; margin: 15px 0; border-radius: 8px; }
+        .btn-mode { padding: 10px 20px; margin: 5px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        .btn-notation { padding: 15px; margin: 5px; background-color: #4caf50; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 18px; width: 60px; }
+        input[type="text"] { padding: 10px; font-size: 16px; border-radius: 5px; border: 1px solid #ccc; width: 80%; margin-bottom: 10px; text-align: center; }
+        .hidden { display: none; }
+        #feedback { font-weight: bold; margin-top: 15px; }
+        .title-cat { color: #ffeb3b; }
+        
+        /* CSS pour le mode révision */
+        .grid-container { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 20px; }
+        .algo-card { background-color: #444; padding: 15px; border-radius: 8px; width: 160px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+        .algo-card img { width: 100px; height: 100px; background-color: #333; border-radius: 5px; margin-bottom: 10px; }
+        .algo-card h4 { margin: 0 0 10px 0; color: #ffeb3b; }
+        .algo-card p { font-size: 14px; margin: 0; word-wrap: break-word; color: #ddd; }
+    </style>
+</head>
+<body>
+
+    <div id="quiz-container">
+        <h1>CFOP Trainer</h1>
+        <h3 id="current-training-title" class="title-cat hidden"></h3>
+        
+        <!-- Menu 1 : Choix de la catégorie -->
+        <div id="category-menu">
+            <h2>Que veux-tu réviser ?</h2>
+            <button class="btn-mode" onclick="selectCategory('oll')">Entraînement OLL</button>
+            <button class="btn-mode" onclick="selectCategory('pll')">Entraînement PLL</button>
+        </div>
+
+        <!-- Menu 2 : Choix du mode -->
+        <div id="mode-menu" class="hidden">
+            <h2>Choisis le mode</h2>
+            <button class="btn-mode" onclick="startRevision()" style="background-color: #9c27b0;">Mode Révision</button>
+            <br><br>
+            <button class="btn-mode" onclick="startQuiz('reconnaissance')">Reconnaissance de Pattern</button>
+            <button class="btn-mode" onclick="startQuiz('execution')">Exécution d'Algorithme</button>
+            <br><br>
+            <button class="btn-mode" style="background-color: #555;" onclick="resetMenu()">Retour</button>
+        </div>
+
+        <!-- Zone de Quiz -->
+        <div id="quiz-area" class="hidden">
+            <h2 id="question-title"></h2>
+            <img id="question-image" class="cube-image" src="" alt="Position du cube">
+            
+            <div id="mode-reconnaissance" class="hidden">
+                <input type="text" id="answer-input" placeholder="Tape ici (ex: 24 ou Aa)">
+                <br>
+                <button class="btn-mode" onclick="checkReconnaissance()">Valider</button>
+            </div>
+
+            <div id="mode-execution" class="hidden">
+                <div id="user-sequence" style="min-height: 30px; margin: 10px; font-size: 20px; color: #ffeb3b;"></div>
+                <div id="notation-keyboard"></div>
+            </div>
+
+            <p id="feedback"></p>
+            <button class="btn-mode hidden" id="next-btn" onclick="nextQuestion()">Suivant</button>
+            <br><br>
+            <button class="btn-mode" style="background-color: #555;" onclick="resetMenu()">Changer d'entraînement</button>
+        </div>
+
+        <!-- Zone de Révision -->
+        <div id="revision-area" class="hidden">
+            <h2>Liste des algorithmes</h2>
+            <div id="revision-list" class="grid-container">
+                <!-- Les cartes seront générées ici en JavaScript -->
+            </div>
+            <br>
+            <button class="btn-mode" style="background-color: #555;" onclick="resetMenu()">Changer d'entraînement</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
