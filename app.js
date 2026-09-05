@@ -92,7 +92,7 @@ let currentMode = '';
 let userAlgoInput = [];
 let targetAlgoArray = [];
 
-const notations = ["R", "R'", "L", "L'", "U", "U'", "D", "D'", "F", "F'", "B", "B'", "r", "r'", "M", "M'", "x", "x'", "y", "y'"];
+const notations = ["R", "R'", "R2", "L", "L'", "L2", "U", "U'", "U2", "D", "D'", "D2", "F", "F'", "F2", "B", "B'", "B2", "r", "r'", "r2", "M", "M'", "M2", "x", "x'", "y", "y'"];
 
 function selectCategory(category) {
     activeCategory = category;
