@@ -3,7 +3,7 @@ const rubiksData = {
     oll: [
   { id: "1", algo: "F (R U R' U') F'", image: "images/oll1.png" },
   { id: "2", algo: "F (R U R' U') (R U R' U') F'", image: "images/oll2.png" },
-  { id: "3", algo: "y (R' U' R) U' (R' U R) U' (R' U2 R)", image: "images/oll3.png" },
+  { id: "3", algo: "R U R' U R U' R' U R U2 R'", image: "images/oll3.png" },
   { id: "4", algo: "f (R U R' U') f'", image: "images/oll4.png" },
   { id: "5", algo: "f (R U R' U') (R U R' U') f'", image: "images/oll5.png" },
   { id: "6", algo: "f' (L' U' L U) f", image: "images/oll6.png" },
@@ -13,7 +13,7 @@ const rubiksData = {
   { id: "10", algo: "[f (R U R' U') f'] U [F (R U R' U') F']", image: "images/oll10.png" },
   { id: "11", algo: "[f (R U R' U') f'] U' [F (R U R' U') F']", image: "images/oll11.png" },
   { id: "12", algo: "[F (R U R' U') F'] [f (R U R' U') f']", image: "images/oll12.png" },
-  { id: "13", algo: "[f (R U R' U') f'] [F (R U R' U') F']", image: "images/oll13.png" },
+  { id: "13", algo: "R U2 R2 U' R2 U' R2 U2 R", image: "images/oll13.png" },
   { id: "14", algo: "(r U r') (R U R' U') (r U' r')", image: "images/oll14.png" },
   { id: "15", algo: "(l' U' l) (L' U' L U) (l' U l)", image: "images/oll15.png" },
   { id: "16", algo: "R' [F (R U R' U') F'] U R", image: "images/oll16.png" },
@@ -101,30 +101,37 @@ function selectCategory(category) {
     document.getElementById('current-training-title').innerText = category === 'oll' ? "Mode: OLL" : "Mode: PLL";
     document.getElementById('current-training-title').classList.remove('hidden');
     
+    // Affiche ou masque le bouton "OLL Simplifié" selon si on est dans OLL ou PLL
+    const btnOllSimple = document.getElementById('btn-oll-simple');
+    if (category === 'oll') {
+        btnOllSimple.classList.remove('hidden');
+    } else {
+        btnOllSimple.classList.add('hidden');
+    }
+
     document.getElementById('category-menu').classList.add('hidden');
     document.getElementById('mode-menu').classList.remove('hidden');
 }
 
 function resetMenu() {
     document.getElementById('quiz-area').classList.add('hidden');
-    document.getElementById('revision-area').classList.add('hidden'); // Masque la zone de révision
+    document.getElementById('revision-area').classList.add('hidden'); 
     document.getElementById('mode-menu').classList.add('hidden');
     document.getElementById('current-training-title').classList.add('hidden');
     document.getElementById('category-menu').classList.remove('hidden');
     activeCategory = '';
 }
 
-// ---- NOUVEAU MODE : RÉVISION ----
+// Mode Révision
 function startRevision() {
     document.getElementById('mode-menu').classList.add('hidden');
     document.getElementById('revision-area').classList.remove('hidden');
     
     const listContainer = document.getElementById('revision-list');
-    listContainer.innerHTML = ""; // On vide la liste avant de la remplir
+    listContainer.innerHTML = ""; 
     
     let prefix = activeCategory === 'oll' ? 'OLL ' : 'PLL ';
     
-    // On génère une carte pour chaque algorithme de la catégorie choisie
     activeQuizData.forEach(item => {
         const card = document.createElement('div');
         card.className = 'algo-card';
@@ -137,12 +144,25 @@ function startRevision() {
         listContainer.appendChild(card);
     });
 }
-// ---------------------------------
 
 function startQuiz(mode) {
     document.getElementById('mode-menu').classList.add('hidden');
     document.getElementById('quiz-area').classList.remove('hidden');
     currentMode = mode;
+    nextQuestion();
+}
+
+// NOUVEAU : Mode OLL Simplifié (restreint aux 7 cas de la croix)
+function startOllSimple() {
+    const simpleIds = ["3", "13", "21", "22", "35", "36", "48"];
+    // On filtre la liste globale des OLL pour ne garder que ces 7 cas
+    activeQuizData = rubiksData.oll.filter(item => simpleIds.includes(item.id));
+    
+    document.getElementById('mode-menu').classList.add('hidden');
+    document.getElementById('quiz-area').classList.remove('hidden');
+    
+    // Par défaut, on lance le mode exécution d'algorithme (ou reconnaissance au choix)
+    currentMode = 'execution';
     nextQuestion();
 }
 

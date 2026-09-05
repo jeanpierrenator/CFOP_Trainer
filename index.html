@@ -37,12 +37,16 @@
         </div>
 
         <!-- Menu 2 : Choix du mode -->
+<!-- Menu 2 : Choix du mode -->
         <div id="mode-menu" class="hidden">
             <h2>Choisis le mode</h2>
             <button class="btn-mode" onclick="startRevision()" style="background-color: #9c27b0;">Mode Révision</button>
             <br><br>
             <button class="btn-mode" onclick="startQuiz('reconnaissance')">Reconnaissance de Pattern</button>
             <button class="btn-mode" onclick="startQuiz('execution')">Exécution d'Algorithme</button>
+            <br><br>
+            <!-- NOUVEAU BOUTON OLL SIMPLIFIÉ -->
+            <button id="btn-oll-simple" class="btn-mode" onclick="startOllSimple()" style="background-color: #ff9800;">OLL Simplifié (Croix - 7 cas)</button>
             <br><br>
             <button class="btn-mode" style="background-color: #555;" onclick="resetMenu()">Retour</button>
         </div>
